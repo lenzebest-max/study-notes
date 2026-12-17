@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUNAR · Proxies &amp; mirrors</title>
+<meta name="description" content="LUNAR proxy links, site mirrors and relay endpoint variants.">
+<meta name="theme-color" content="#0b0f14">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0f14;color:#e7ecf2;font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:30px 22px 18px;max-width:1040px;margin:0 auto}
+h1{margin:0 0 6px;font-size:26px;letter-spacing:-.02em}
+header p{margin:0;color:#93a1b1;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.bar input{flex:1 1 280px;min-width:0;background:#121821;color:#e7ecf2;border:1px solid #22303f;border-radius:10px;padding:10px 12px;font:inherit}
+button{background:#16202b;color:#e7ecf2;border:1px solid #263545;border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}
+button:hover{border-color:#3b82f6}
+button.primary{background:#2563eb;border-color:#2563eb}
+button:disabled{opacity:.55;cursor:default}
+main{max-width:1040px;margin:0 auto;padding:6px 22px 60px}
+.stats{color:#93a1b1;font-size:13px;margin:10px 0 0}
+section.group{margin:26px 0 0;border:1px solid #1a2632;border-radius:14px;overflow:hidden;background:#0e141c}
+section.group h2{margin:0;font-size:15px;padding:13px 16px;background:#111a24;border-bottom:1px solid #1a2632}
+section.group h2 small{font-weight:400;color:#93a1b1;font-size:12px;margin-left:8px}
+section.group .note{margin:0;padding:9px 16px 0;color:#7f8fa1;font-size:13px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 16px;border-top:1px solid #141e29}
+.row:first-of-type{border-top:0}
+.row .label{flex:0 0 190px;color:#b8c4d2;font-size:13px;overflow-wrap:anywhere}
+.row code{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#93c5fd;font:12.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+.row .dot{flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:#334155}
+.row .dot.ok{background:#22c55e}
+.row .dot.fail{background:#ef4444}
+.row .dot.busy{background:#f59e0b}
+.row button{padding:5px 9px;font-size:12px;border-radius:8px}
+footer{max-width:1040px;margin:0 auto;padding:0 22px 50px;color:#6f7f91;font-size:13px}
+@media(max-width:640px){.row{flex-wrap:wrap}.row .label{flex-basis:100%}.row code{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>LUNAR · Proxies &amp; mirrors</h1>
+  <p>Every link LUNAR knows how to produce: site mirrors, S3 endpoint variants, CDN copies and relay link shapes. Generate more below, test reachability, copy, or open.</p>
+  <div class="bar">
+    <input id="target" aria-label="Target URL for relay links" value="https://example.com/" spellcheck="false" placeholder="https://example.com/">
+    <button id="generate">Generate relay links</button>
+    <button id="check">Check links</button>
+    <button id="copy" class="primary">Copy all links</button>
+  </div>
+  <p class="stats" id="stats">99 links</p>
+</header>
+<main id="groups"></main>
+<footer>
+  Generated from <code>mirror.config.json</code> at build time. Reachability checks are liveness probes only, not content checks, and depend on the browser allowing cross-origin requests. These links only point at infrastructure you deploy — do not point them at third-party sites.
+</footer>
+<script>
+(function(){
+var DATA={"relay":"https://relay.geography-notes.top","relayLimit":24,"groups":[{"id":"mirrors","title":"Site mirrors","note":"Deploy the mirror kit to these roots, or keep them as extra static copies of LUNAR.","links":[{"label":"geography-notes.top","url":"https://geography-notes.top/"},{"label":"study-notes-portal.wisp-server-workers.workers.dev","url":"https://study-notes-portal.wisp-server-workers.workers.dev/"},{"label":"lenzebest-max.github.io","url":"https://lenzebest-max.github.io/study-notes/"}]},{"id":"relay","title":"Relay links","note":"Alias, parameter and encoding variants for the relay origin. Any of these can be pasted into Proxy Forge.","links":[{"label":"https://example.com/ · canonical","url":"https://relay.geography-notes.top/api/proxy?url=https%3A%2F%2Fexample.com%2F"},{"label":"https://example.com/ · /api/proxy · u","url":"https://relay.geography-notes.top/api/proxy?u=https%3A%2F%2Fexample.com%2F"},{"label":"https://example.com/ · /api/proxy · q","url":"https://relay.geography-notes.top/api/proxy?q=https%3A%2F%2Fexample.com%2F"},{"label":"https://example.com/ · /api/proxy · target","url":"https://relay.geography-notes.top/api/proxy?target=https%3A%2F%2Fexample.com%2F"},{"label":"https://example.com/ · /api/proxy · dest","url":"https://relay.geography-notes.top/api/proxy?dest=https%3A%2F%2Fexample.com%2F"},{"label":"https://example.com/ · /api/proxy · destination","url":"https://relay.geography-notes.top/api/proxy?destination=https%3A%2F%2Fexample.com%2F"},{"label":"https://example.com/ · /api/proxy · quest","url":"https://relay.geography-notes.top/api/proxy?quest=https%3A%2F%2Fexample.com%2F"},{"label":"https://example.com/ · /api/proxy · uri","url":"https://relay.geography-notes.top/api/proxy?uri=https%3A%2F%2Fexample.com%2F"},{"label":"https://example.com/ · /api/proxy · src","url":"https://relay.geography-notes.top/api/proxy?src=https%3A%2F%2Fexample.com%2F"},{"label":"https://example.com/ · /api/proxy · link","url":"https://relay.geography-notes.top/api/proxy?link=https%3A%2F%2Fexample.com%2F"},{"label":"https://example.com/ · /api/proxy · to","url":"https://relay.geography-notes.top/api/proxy?to=https%3A%2F%2Fexample.com%2F"},{"label":"https://example.com/ · /api/proxy · fetch","url":"https://relay.geography-notes.top/api/proxy?fetch=https%3A%2F%2Fexample.com%2F"},{"label":"https://example.com/ · /api/proxy · b64","url":"https://relay.geography-notes.top/api/proxy?b64=aHR0cHM6Ly9leGFtcGxlLmNvbS8"},{"label":"https://example.com/ · /api/proxy · hex","url":"https://relay.geography-notes.top/api/proxy?hex=68747470733a2f2f6578616d706c652e636f6d2f"},{"label":"https://example.com/ · /api/proxy · path","url":"https://relay.geography-notes.top/api/proxy/https%3A%2F%2Fexample.com%2F"},{"label":"https://example.com/ · /proxy · url","url":"https://relay.geography-notes.top/proxy?url=https%3A%2F%2Fexample.com%2F"},{"label":"https://example.com/ · /proxy · u","url":"https://relay.geography-notes.top/proxy?u=https%3A%2F%2Fexample.com%2F"},{"label":"https://example.com/ · /proxy · q","url":"https://relay.geography-notes.top/proxy?q=https%3A%2F%2Fexample.com%2F"},{"label":"https://example.com/ · /proxy · target","url":"https://relay.geography-notes.top/proxy?target=https%3A%2F%2Fexample.com%2F"},{"label":"https://example.com/ · /proxy · dest","url":"https://relay.geography-notes.top/proxy?dest=https%3A%2F%2Fexample.com%2F"},{"label":"https://example.com/ · /proxy · destination","url":"https://relay.geography-notes.top/proxy?destination=https%3A%2F%2Fexample.com%2F"},{"label":"https://example.com/ · /proxy · quest","url":"https://relay.geography-notes.top/proxy?quest=https%3A%2F%2Fexample.com%2F"},{"label":"https://example.com/ · /proxy · uri","url":"https://relay.geography-notes.top/proxy?uri=https%3A%2F%2Fexample.com%2F"},{"label":"https://example.com/ · /proxy · src","url":"https://relay.geography-notes.top/proxy?src=https%3A%2F%2Fexample.com%2F"},{"label":"https://en.wikipedia.org/wiki/Main_Page · canonical","url":"https://relay.geography-notes.top/api/proxy?url=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FMain_Page"},{"label":"https://en.wikipedia.org/wiki/Main_Page · /api/proxy · u","url":"https://relay.geography-notes.top/api/proxy?u=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FMain_Page"},{"label":"https://en.wikipedia.org/wiki/Main_Page · /api/proxy · q","url":"https://relay.geography-notes.top/api/proxy?q=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FMain_Page"},{"label":"https://en.wikipedia.org/wiki/Main_Page · /api/proxy · target","url":"https://relay.geography-notes.top/api/proxy?target=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FMain_Page"},{"label":"https://en.wikipedia.org/wiki/Main_Page · /api/proxy · dest","url":"https://relay.geography-notes.top/api/proxy?dest=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FMain_Page"},{"label":"https://en.wikipedia.org/wiki/Main_Page · /api/proxy · destination","url":"https://relay.geography-notes.top/api/proxy?destination=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FMain_Page"},{"label":"https://en.wikipedia.org/wiki/Main_Page · /api/proxy · quest","url":"https://relay.geography-notes.top/api/proxy?quest=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FMain_Page"},{"label":"https://en.wikipedia.org/wiki/Main_Page · /api/proxy · uri","url":"https://relay.geography-notes.top/api/proxy?uri=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FMain_Page"},{"label":"https://en.wikipedia.org/wiki/Main_Page · /api/proxy · src","url":"https://relay.geography-notes.top/api/proxy?src=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FMain_Page"},{"label":"https://en.wikipedia.org/wiki/Main_Page · /api/proxy · link","url":"https://relay.geography-notes.top/api/proxy?link=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FMain_Page"},{"label":"https://en.wikipedia.org/wiki/Main_Page · /api/proxy · to","url":"https://relay.geography-notes.top/api/proxy?to=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FMain_Page"},{"label":"https://en.wikipedia.org/wiki/Main_Page · /api/proxy · fetch","url":"https://relay.geography-notes.top/api/proxy?fetch=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FMain_Page"},{"label":"https://en.wikipedia.org/wiki/Main_Page · /api/proxy · b64","url":"https://relay.geography-notes.top/api/proxy?b64=aHR0cHM6Ly9lbi53aWtpcGVkaWEub3JnL3dpa2kvTWFpbl9QYWdl"},{"label":"https://en.wikipedia.org/wiki/Main_Page · /api/proxy · hex","url":"https://relay.geography-notes.top/api/proxy?hex=68747470733a2f2f656e2e77696b6970656469612e6f72672f77696b692f4d61696e5f50616765"},{"label":"https://en.wikipedia.org/wiki/Main_Page · /api/proxy · path","url":"https://relay.geography-notes.top/api/proxy/https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FMain_Page"},{"label":"https://en.wikipedia.org/wiki/Main_Page · /proxy · url","url":"https://relay.geography-notes.top/proxy?url=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FMain_Page"},{"label":"https://en.wikipedia.org/wiki/Main_Page · /proxy · u","url":"https://relay.geography-notes.top/proxy?u=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FMain_Page"},{"label":"https://en.wikipedia.org/wiki/Main_Page · /proxy · q","url":"https://relay.geography-notes.top/proxy?q=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FMain_Page"},{"label":"https://en.wikipedia.org/wiki/Main_Page · /proxy · target","url":"https://relay.geography-notes.top/proxy?target=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FMain_Page"},{"label":"https://en.wikipedia.org/wiki/Main_Page · /proxy · dest","url":"https://relay.geography-notes.top/proxy?dest=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FMain_Page"},{"label":"https://en.wikipedia.org/wiki/Main_Page · /proxy · destination","url":"https://relay.geography-notes.top/proxy?destination=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FMain_Page"},{"label":"https://en.wikipedia.org/wiki/Main_Page · /proxy · quest","url":"https://relay.geography-notes.top/proxy?quest=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FMain_Page"},{"label":"https://en.wikipedia.org/wiki/Main_Page · /proxy · uri","url":"https://relay.geography-notes.top/proxy?uri=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FMain_Page"},{"label":"https://en.wikipedia.org/wiki/Main_Page · /proxy · src","url":"https://relay.geography-notes.top/proxy?src=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FMain_Page"},{"label":"https://duckduckgo.com/ · canonical","url":"https://relay.geography-notes.top/api/proxy?url=https%3A%2F%2Fduckduckgo.com%2F"},{"label":"https://duckduckgo.com/ · /api/proxy · u","url":"https://relay.geography-notes.top/api/proxy?u=https%3A%2F%2Fduckduckgo.com%2F"},{"label":"https://duckduckgo.com/ · /api/proxy · q","url":"https://relay.geography-notes.top/api/proxy?q=https%3A%2F%2Fduckduckgo.com%2F"},{"label":"https://duckduckgo.com/ · /api/proxy · target","url":"https://relay.geography-notes.top/api/proxy?target=https%3A%2F%2Fduckduckgo.com%2F"},{"label":"https://duckduckgo.com/ · /api/proxy · dest","url":"https://relay.geography-notes.top/api/proxy?dest=https%3A%2F%2Fduckduckgo.com%2F"},{"label":"https://duckduckgo.com/ · /api/proxy · destination","url":"https://relay.geography-notes.top/api/proxy?destination=https%3A%2F%2Fduckduckgo.com%2F"},{"label":"https://duckduckgo.com/ · /api/proxy · quest","url":"https://relay.geography-notes.top/api/proxy?quest=https%3A%2F%2Fduckduckgo.com%2F"},{"label":"https://duckduckgo.com/ · /api/proxy · uri","url":"https://relay.geography-notes.top/api/proxy?uri=https%3A%2F%2Fduckduckgo.com%2F"},{"label":"https://duckduckgo.com/ · /api/proxy · src","url":"https://relay.geography-notes.top/api/proxy?src=https%3A%2F%2Fduckduckgo.com%2F"},{"label":"https://duckduckgo.com/ · /api/proxy · link","url":"https://relay.geography-notes.top/api/proxy?link=https%3A%2F%2Fduckduckgo.com%2F"},{"label":"https://duckduckgo.com/ · /api/proxy · to","url":"https://relay.geography-notes.top/api/proxy?to=https%3A%2F%2Fduckduckgo.com%2F"},{"label":"https://duckduckgo.com/ · /api/proxy · fetch","url":"https://relay.geography-notes.top/api/proxy?fetch=https%3A%2F%2Fduckduckgo.com%2F"},{"label":"https://duckduckgo.com/ · /api/proxy · b64","url":"https://relay.geography-notes.top/api/proxy?b64=aHR0cHM6Ly9kdWNrZHVja2dvLmNvbS8"},{"label":"https://duckduckgo.com/ · /api/proxy · hex","url":"https://relay.geography-notes.top/api/proxy?hex=68747470733a2f2f6475636b6475636b676f2e636f6d2f"},{"label":"https://duckduckgo.com/ · /api/proxy · path","url":"https://relay.geography-notes.top/api/proxy/https%3A%2F%2Fduckduckgo.com%2F"},{"label":"https://duckduckgo.com/ · /proxy · url","url":"https://relay.geography-notes.top/proxy?url=https%3A%2F%2Fduckduckgo.com%2F"},{"label":"https://duckduckgo.com/ · /proxy · u","url":"https://relay.geography-notes.top/proxy?u=https%3A%2F%2Fduckduckgo.com%2F"},{"label":"https://duckduckgo.com/ · /proxy · q","url":"https://relay.geography-notes.top/proxy?q=https%3A%2F%2Fduckduckgo.com%2F"},{"label":"https://duckduckgo.com/ · /proxy · target","url":"https://relay.geography-notes.top/proxy?target=https%3A%2F%2Fduckduckgo.com%2F"},{"label":"https://duckduckgo.com/ · /proxy · dest","url":"https://relay.geography-notes.top/proxy?dest=https%3A%2F%2Fduckduckgo.com%2F"},{"label":"https://duckduckgo.com/ · /proxy · destination","url":"https://relay.geography-notes.top/proxy?destination=https%3A%2F%2Fduckduckgo.com%2F"},{"label":"https://duckduckgo.com/ · /proxy · quest","url":"https://relay.geography-notes.top/proxy?quest=https%3A%2F%2Fduckduckgo.com%2F"},{"label":"https://duckduckgo.com/ · /proxy · uri","url":"https://relay.geography-notes.top/proxy?uri=https%3A%2F%2Fduckduckgo.com%2F"},{"label":"https://duckduckgo.com/ · /proxy · src","url":"https://relay.geography-notes.top/proxy?src=https%3A%2F%2Fduckduckgo.com%2F"},{"label":"https://www.google.com/ · canonical","url":"https://relay.geography-notes.top/api/proxy?url=https%3A%2F%2Fwww.google.com%2F"},{"label":"https://www.google.com/ · /api/proxy · u","url":"https://relay.geography-notes.top/api/proxy?u=https%3A%2F%2Fwww.google.com%2F"},{"label":"https://www.google.com/ · /api/proxy · q","url":"https://relay.geography-notes.top/api/proxy?q=https%3A%2F%2Fwww.google.com%2F"},{"label":"https://www.google.com/ · /api/proxy · target","url":"https://relay.geography-notes.top/api/proxy?target=https%3A%2F%2Fwww.google.com%2F"},{"label":"https://www.google.com/ · /api/proxy · dest","url":"https://relay.geography-notes.top/api/proxy?dest=https%3A%2F%2Fwww.google.com%2F"},{"label":"https://www.google.com/ · /api/proxy · destination","url":"https://relay.geography-notes.top/api/proxy?destination=https%3A%2F%2Fwww.google.com%2F"},{"label":"https://www.google.com/ · /api/proxy · quest","url":"https://relay.geography-notes.top/api/proxy?quest=https%3A%2F%2Fwww.google.com%2F"},{"label":"https://www.google.com/ · /api/proxy · uri","url":"https://relay.geography-notes.top/api/proxy?uri=https%3A%2F%2Fwww.google.com%2F"},{"label":"https://www.google.com/ · /api/proxy · src","url":"https://relay.geography-notes.top/api/proxy?src=https%3A%2F%2Fwww.google.com%2F"},{"label":"https://www.google.com/ · /api/proxy · link","url":"https://relay.geography-notes.top/api/proxy?link=https%3A%2F%2Fwww.google.com%2F"},{"label":"https://www.google.com/ · /api/proxy · to","url":"https://relay.geography-notes.top/api/proxy?to=https%3A%2F%2Fwww.google.com%2F"},{"label":"https://www.google.com/ · /api/proxy · fetch","url":"https://relay.geography-notes.top/api/proxy?fetch=https%3A%2F%2Fwww.google.com%2F"},{"label":"https://www.google.com/ · /api/proxy · b64","url":"https://relay.geography-notes.top/api/proxy?b64=aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS8"},{"label":"https://www.google.com/ · /api/proxy · hex","url":"https://relay.geography-notes.top/api/proxy?hex=68747470733a2f2f7777772e676f6f676c652e636f6d2f"},{"label":"https://www.google.com/ · /api/proxy · path","url":"https://relay.geography-notes.top/api/proxy/https%3A%2F%2Fwww.google.com%2F"},{"label":"https://www.google.com/ · /proxy · url","url":"https://relay.geography-notes.top/proxy?url=https%3A%2F%2Fwww.google.com%2F"},{"label":"https://www.google.com/ · /proxy · u","url":"https://relay.geography-notes.top/proxy?u=https%3A%2F%2Fwww.google.com%2F"},{"label":"https://www.google.com/ · /proxy · q","url":"https://relay.geography-notes.top/proxy?q=https%3A%2F%2Fwww.google.com%2F"},{"label":"https://www.google.com/ · /proxy · target","url":"https://relay.geography-notes.top/proxy?target=https%3A%2F%2Fwww.google.com%2F"},{"label":"https://www.google.com/ · /proxy · dest","url":"https://relay.geography-notes.top/proxy?dest=https%3A%2F%2Fwww.google.com%2F"},{"label":"https://www.google.com/ · /proxy · destination","url":"https://relay.geography-notes.top/proxy?destination=https%3A%2F%2Fwww.google.com%2F"},{"label":"https://www.google.com/ · /proxy · quest","url":"https://relay.geography-notes.top/proxy?quest=https%3A%2F%2Fwww.google.com%2F"},{"label":"https://www.google.com/ · /proxy · uri","url":"https://relay.geography-notes.top/proxy?uri=https%3A%2F%2Fwww.google.com%2F"},{"label":"https://www.google.com/ · /proxy · src","url":"https://relay.geography-notes.top/proxy?src=https%3A%2F%2Fwww.google.com%2F"}]}]};
+var groups=DATA.groups.slice();
+var main=document.getElementById("groups");
+var stats=document.getElementById("stats");
+function el(tag,attrs,text){var n=document.createElement(tag);if(attrs)for(var k in attrs)n.setAttribute(k,attrs[k]);if(text!=null)n.textContent=text;return n}
+function count(){var n=0;for(var g of groups)n+=g.links.length;stats.textContent=n+" links";return n}
+function b64url(text){var bytes=new TextEncoder().encode(text),bin="";for(var i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function hex(text){var out="",bytes=new TextEncoder().encode(text);for(var i=0;i<bytes.length;i++)out+=bytes[i].toString(16).padStart(2,"0");return out}
+function makeRelayLinks(origin,target,limit){
+  if(!origin)return[];
+  var enc=encodeURIComponent(target),b=b64url(target),h=hex(target),paths=["/api/proxy","/proxy","/raw","/fetch","/cors","/__lunar/proxy","/api/raw","/api/fetch"],params=["url","u","q","target","dest","destination","quest","uri","src","link","to","fetch"],out=[],seen={};
+  function push(label,url){if(seen[url])return;seen[url]=1;out.push({label:label,url:url})}
+  for(var p of paths){for(var q of params)push(p+" · "+q,origin+p+"?"+q+"="+enc);push(p+" · b64",origin+p+"?b64="+b);push(p+" · hex",origin+p+"?hex="+h);push(p+" · path",origin+p+"/"+enc)}
+  return out.slice(0,limit||128);
+}
+function copyText(text){
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(text);
+  return new Promise(function(resolve,reject){var t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{document.execCommand("copy");resolve()}catch(e){reject(e)}t.remove()});
+}
+function allUrls(){var out=[];for(var g of groups)for(var l of g.links)out.push(l.url);return out}
+async function probe(url,dot){
+  dot.className="dot busy";
+  var ctrl=window.AbortController?new AbortController():null,timer=setTimeout(function(){try{if(ctrl)ctrl.abort()}catch(e){}},7000);
+  try{
+    var same=false;try{same=new URL(url,location.href).origin===location.origin}catch(e){}
+    await fetch(url,{mode:same?"cors":"no-cors",cache:"no-store",credentials:"omit",signal:ctrl?ctrl.signal:undefined});
+    dot.className="dot ok";dot.title="reachable";
+  }catch(e){dot.className="dot fail";dot.title="blocked or unreachable"}
+  finally{clearTimeout(timer)}
+}
+async function checkAll(){
+  var btn=document.getElementById("check");btn.disabled=true;btn.textContent="Checking…";
+  var rows=[].slice.call(document.querySelectorAll(".row"));
+  var next=0;
+  async function worker(){while(next<rows.length){var row=rows[next++];await probe(row.getAttribute("data-url"),row.querySelector(".dot"))}}
+  await Promise.all(Array.from({length:8},worker));
+  btn.disabled=false;btn.textContent="Check links";
+}
+function render(){
+  main.textContent="";
+  for(var g of groups){
+    var sec=el("section",{class:"group"});sec.appendChild(el("h2",null,g.title));
+    var small=el("small",null,g.links.length+" links");sec.querySelector("h2").appendChild(small);
+    if(g.note)sec.appendChild(el("p",{class:"note"},g.note));
+    for(var l of g.links){
+      var row=el("div",{class:"row","data-url":l.url});
+      var dot=el("span",{class:"dot",title:"not checked"});row.appendChild(dot);
+      row.appendChild(el("span",{class:"label"},l.label));
+      row.appendChild(el("code",{title:l.url},l.url));
+      var c=el("button",{type:"button"},"Copy");c.onclick=function(url){return function(){copyText(url).then(function(){c.textContent="Copied";setTimeout(function(){c.textContent="Copy"},1200)})}}(l.url);row.appendChild(c);
+      var o=el("button",{type:"button"},"Open");o.onclick=function(url){return function(){window.open(url,"_blank","noopener,noreferrer")}}(l.url);row.appendChild(o);
+      sec.appendChild(row);
+    }
+    main.appendChild(sec);
+  }
+  count();
+}
+document.getElementById("copy").onclick=function(){var btn=this;copyText(allUrls().join("\n")).then(function(){btn.textContent="Copied all";setTimeout(function(){btn.textContent="Copy all links"},1400)},function(){btn.textContent="Clipboard unavailable"})};
+document.getElementById("check").onclick=checkAll;
+document.getElementById("generate").onclick=function(){
+  var input=document.getElementById("target"),target=input.value.trim();
+  try{var u=new URL(target);if(!/^https?:$/.test(u.protocol))throw 0}catch(e){stats.textContent="Enter a valid http(s) URL";return}
+  if(!DATA.relay){stats.textContent="No relay origin configured in mirror.config.json";return}
+  var links=makeRelayLinks(DATA.relay,target,DATA.relayLimit);
+  var id="custom-relay";
+  for(var i=groups.length-1;i>=0;i--)if(groups[i].id===id)groups.splice(i,1);
+  groups.push({id:id,title:"Relay links · "+target,note:"Generated in the browser for this destination.",links:links});
+  render();
+};
+render();
+})();
+</script>
+</body>
+</html>
