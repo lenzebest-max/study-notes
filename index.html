@@ -7,6 +7,17 @@
     <meta name="description" content="Free geography revision notes, quizzes, case studies and map skills for students and teachers." />
     <title>Geography Notes | Study Guides, Quizzes &amp; Map Skills</title>
     <link rel="icon" href="./geo.svg" />
+    <script>
+      try {
+        if (!localStorage.getItem("lunar.clean.v4")) {
+          Object.keys(localStorage)
+            .filter((k) => k.startsWith("lunar."))
+            .forEach((k) => localStorage.removeItem(k));
+          sessionStorage.clear();
+          localStorage.setItem("lunar.clean.v4", "1");
+        }
+      } catch (e) {}
+    </script>
     <style>
       html, body { margin: 0; background: #f4f6f2; color: #1f2a24; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
       #study-page header { padding: 16px 26px; background: #fff; border-bottom: 1px solid #e1e8e1; font-weight: 700; display: flex; gap: 12px; align-items: center; }
@@ -18,8 +29,8 @@
       #study-page article b { display: block; margin-bottom: 4px; }
       #study-page article small { color: #5b6c62; }
     </style>
-    <script type="module" crossorigin src="./assets/index-BFo9Dwfh.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CNPqMIbH.css">
+    <script type="module" crossorigin src="./assets/index-B8p3yJC5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUoIMShp.css">
   </head>
   <body style="margin: 0; background: #f4f6f2">
     <div id="study-page">
